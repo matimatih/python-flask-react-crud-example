@@ -17,9 +17,10 @@ jobs:
         run: |
           if (-not [string]::IsNullOrWhiteSpace($env:OKTA_CLIENT_SECRETS_JSON)) {
             Set-Content -Path client_secrets.json -Value $env:OKTA_CLIENT_SECRETS_JSON -NoNewline
-          else
+          }
+          else {
             Write-Host "Okta credentials are not configured; deploying with the checked-in example settings."
-          fi
+          }
       - name: Build and deploy containers
         env:
           REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
