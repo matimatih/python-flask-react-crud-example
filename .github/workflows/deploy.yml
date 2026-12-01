@@ -11,14 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Write Okta client secrets
-        shell: bash
+        shell: pwsh
         env:
           OKTA_CLIENT_SECRETS_JSON: ${{ secrets.OKTA_CLIENT_SECRETS_JSON }}
         run: |
-          if [ -n "$OKTA_CLIENT_SECRETS_JSON" ]; then
-            printf '%s' "$OKTA_CLIENT_SECRETS_JSON" > client_secrets.json
+          if (-not [string]::IsNullOrWhiteSpace($env:OKTA_CLIENT_SECRETS_JSON)) {
+            Set-Content -Path client_secrets.json -Value $env:OKTA_CLIENT_SECRETS_JSON -NoNewline
           else
-            echo "Okta credentials are not configured; deploying with the checked-in example settings."
+            Write-Host "Okta credentials are not configured; deploying with the checked-in example settings."
           fi
       - name: Build and deploy containers
         env:
