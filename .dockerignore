@@ -4,3 +4,4 @@ app/http/web/app/node_modules
 app/http/web/app/build
 __pycache__
 *.py[cod]
+client_secrets.json

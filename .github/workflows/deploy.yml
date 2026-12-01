@@ -21,6 +21,10 @@ jobs:
           fi
           printf '%s' "$OKTA_CLIENT_SECRETS_JSON" > client_secrets.json
       - name: Build and deploy containers
+        env:
+          REACT_APP_API_URL: ${{ vars.REACT_APP_API_URL }}
+          REACT_APP_OKTA_ISSUER: ${{ vars.REACT_APP_OKTA_ISSUER }}
+          REACT_APP_OKTA_CLIENT_ID: ${{ vars.REACT_APP_OKTA_CLIENT_ID }}
         run: docker compose up -d --build --remove-orphans
       - name: Show deployed services
         run: docker compose ps
