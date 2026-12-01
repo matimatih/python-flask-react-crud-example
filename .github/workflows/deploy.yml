@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Write Okta client secrets
-        shell: pwsh
+        shell: powershell
         env:
           OKTA_CLIENT_SECRETS_JSON: ${{ secrets.OKTA_CLIENT_SECRETS_JSON }}
         run: |
