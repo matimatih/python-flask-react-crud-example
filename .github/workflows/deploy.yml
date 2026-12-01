@@ -1,0 +1,26 @@
+name: Build and deploy on the local runner
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, local-deploy]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write Okta client secrets
+        shell: bash
+        env:
+          OKTA_CLIENT_SECRETS_JSON: ${{ secrets.OKTA_CLIENT_SECRETS_JSON }}
+        run: |
+          if [ -z "$OKTA_CLIENT_SECRETS_JSON" ]; then
+            echo "Configure the OKTA_CLIENT_SECRETS_JSON Actions secret before deploying."
+            exit 1
+          fi
+          printf '%s' "$OKTA_CLIENT_SECRETS_JSON" > client_secrets.json
+      - name: Build and deploy containers
+        run: docker compose up -d --build --remove-orphans
+      - name: Show deployed services
+        run: docker compose ps

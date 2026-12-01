@@ -1,5 +1,9 @@
 # Build a Simple CRUD App with Python, Flask, and React
 
+## Docker
+
+Consulta [DEPLOYMENT.md](DEPLOYMENT.md) para levantar frontend, API y MongoDB con Docker Compose, configurar Okta y preparar el runner local de GitHub Actions para despliegues automáticos.
+
 This tutorial show how to build a basic CRUD (Create, Read, Update, and Delete) application using Python with Flask as the API and React for the front-end.
 
 Please read the [Build a Simple CRUD App with Python, Flask, and React](https://developer.okta.com/blog/2018/12/20/crud-app-with-python-flask-react) to see the step-by-step instructions for creating this application.

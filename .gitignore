@@ -1,2 +1,4 @@
 .idea
 *.env
+.env
+client_secrets.json
