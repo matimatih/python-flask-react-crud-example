@@ -30,7 +30,7 @@ services:
         REACT_APP_OKTA_CLIENT_ID: ${REACT_APP_OKTA_CLIENT_ID:-yourClientId}
     restart: unless-stopped
     ports:
-      - "3000:80"
+      - "3001:80"
     depends_on:
       - backend
 volumes:
