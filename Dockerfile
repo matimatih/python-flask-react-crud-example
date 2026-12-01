@@ -6,4 +6,4 @@ COPY Pipfile Pipfile.lock ./
 RUN pipenv install --system --deploy
 COPY . .
 EXPOSE 4433
-CMD ["sh", "-c", "FLASK_APP=app.http.api.endpoints:app flask run --host=0.0.0.0 --port=4433"]
+CMD ["python", "-c", "from app.http.api.endpoints import app; app.run(host='0.0.0.0', port=4433)"]
